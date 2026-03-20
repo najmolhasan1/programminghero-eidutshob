@@ -5,21 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>প্রোগ্রামিং হিরো-ঈদ উৎসব</title>
     
+    <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="প্রোগ্রামিং হিরো-ঈদ উৎসব | Eid Fun Hub">
-    <meta property="og:description" content="সালামি তোলা থেকে শুরু করে মজার ফাঁকিবাজি, সুন্দর ঈদ কার্ড আর সোনালী স্মৃতি—সবকিছুই এখন এক ঠিকানায়! আজই যুক্ত হোন আমাদের এই ডিজিটাল ঈদ আয়োজনে।">
+    <meta property="og:description" content="সালামি তোলা থেকে শুরু করে মজার ফাঁকিবাজি, সুন্দর ঈদ কার্ড আর সোনালী স্মৃতি—সবকিছুই এখন এক ঠিকানায়! আজই যুক্ত হোন আমাদের এই ডিজিটাল ঈদ আয়োজনে।">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ph-eid-utshob.web.app/">
     <meta property="og:image" content="https://via.placeholder.com/1200x630/667eea/ffffff.png?text=Programming+Hero+Eid+Utshob">
     
+    <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="প্রোগ্রামিং হিরো-ঈদ উৎসব">
-    <meta name="twitter:description" content="সালামি তোলা থেকে শুরু করে মজার ফাঁকিবাজি, সুন্দর ঈদ কার্ড আর সোনালী স্মৃতি—সবকিছুই এখন এক ঠিকানায়!">
+    <meta name="twitter:description" content="সালামি তোলা থেকে শুরু করে মজার ফাঁকিবাজি, সুন্দর ঈদ কার্ড আর সোনালী স্মৃতি—সবকিছুই এখন এক ঠিকানায়!">
     <meta name="twitter:image" content="https://via.placeholder.com/1200x630/667eea/ffffff.png?text=Programming+Hero+Eid+Utshob">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ফন্ট যেন ডাউনলোডের সময় হারিয়ে না যায় তার জন্য crossorigin যুক্ত করা হয়েছে -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
     
     <link rel="shortcut icon" href="Favicon.png" type="image/x-icon">
     <script>
@@ -67,7 +73,16 @@
 </head>
 <body class="text-gray-800">
 
-    <nav class="bg-white shadow-md sticky top-0 z-50" id="main-nav">
+    <!-- Chrome Browser Warning Banner -->
+    <div id="browser-warning" class="bg-amber-100 border-b border-amber-300 text-amber-800 p-2 text-xs md:text-sm text-center relative z-50">
+        <i class="fa-solid fa-triangle-exclamation mr-1"></i> ভালো পারফরম্যান্স এবং ছবি ঠিকমতো ডাউনলোডের জন্য <b>Google Chrome</b> ব্রাউজার ব্যবহার করুন।
+        <button onclick="document.getElementById('browser-warning').style.display='none'" class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-600 hover:text-amber-900 focus:outline-none">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-40" id="main-nav">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center cursor-pointer" onclick="navigate('home')">
@@ -79,8 +94,9 @@
                     <button onclick="navigate('salami-card')" class="text-gray-600 hover:text-brand font-medium transition">সালামি কার্ড</button>
                     <button onclick="navigate('prank-card')" class="text-gray-600 hover:text-indigo-600 font-medium transition"><i class="fa-solid fa-mask mr-1"></i>সালামি প্রাংক</button>
                     <button onclick="navigate('excuses')" class="text-gray-600 hover:text-brand font-medium transition">ফাঁকিবাজি</button>
-                    <button onclick="navigate('diary')" class="text-gray-600 hover:text-brand font-medium transition">ডায়েরি</button>
+                    <button onclick="navigate('diary')" class="text-gray-600 hover:text-brand font-medium transition">ডায়েরি</button>
                 </div>
+                <!-- Mobile menu button -->
                 <div class="flex items-center md:hidden">
                     <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-600 hover:text-gray-900 focus:outline-none">
                         <i class="fa-solid fa-bars text-2xl"></i>
@@ -88,353 +104,380 @@
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t pb-4">
-            <button onclick="navigate('home')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">হোম</button>
-            <button onclick="navigate('eid-card')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">ঈদ কার্ড বানান</button>
-            <button onclick="navigate('salami-card')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">সালামি জেনারেটর</button>
-            <button onclick="navigate('prank-card')" class="block w-full text-left px-4 py-2 text-indigo-600 font-bold hover:bg-indigo-50"><i class="fa-solid fa-mask mr-2"></i>সালামি প্রাংক</button>
-            <button onclick="navigate('excuses')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">সালামি ফাঁকিবাজি</button>
-            <button onclick="navigate('diary')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">ঈদ মেমোরি ডায়েরি</button>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t pb-4 shadow-inner">
+            <button onclick="navigate('home')" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium border-b border-gray-100">হোম</button>
+            <button onclick="navigate('eid-card')" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium border-b border-gray-100">ঈদ কার্ড বানান</button>
+            <button onclick="navigate('salami-card')" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium border-b border-gray-100">সালামি জেনারেটর</button>
+            <button onclick="navigate('prank-card')" class="block w-full text-left px-4 py-3 text-indigo-600 font-bold hover:bg-indigo-50 border-b border-indigo-100"><i class="fa-solid fa-mask mr-2"></i>সালামি প্রাংক</button>
+            <button onclick="navigate('excuses')" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium border-b border-gray-100">সালামি ফাঁকিবাজি</button>
+            <button onclick="navigate('diary')" class="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-100 font-medium">ঈদ মেমোরি ডায়েরি</button>
         </div>
     </nav>
 
-    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen">
+    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen overflow-x-hidden">
         
+        <!-- ================= HOME SECTION ================= -->
         <section id="home" class="section active">
-            <div class="text-center py-12 px-4 sm:px-6 lg:px-8 bg-white rounded-3xl shadow-xl gradient-bg text-white mb-10">
-                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">প্রোগ্রামিং হিরো-ঈদ উৎসব ✨</h1>
-                <p class="mt-4 max-w-2xl text-lg md:text-xl mx-auto opacity-90">ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। উৎসবের এই পবিত্র দিনগুলো আপনার এবং আপনার পরিবারের জীবনে বয়ে আনুক অনাবিল শান্তি, সম্প্রীতি ও আনন্দ।<br><br>সালামি তোলা থেকে শুরু করে মজার ফাঁকিবাজি, সুন্দর ঈদ কার্ড আর সোনালী স্মৃতি—সবকিছুই এখন এক ঠিকানায়!</p>
+            <div class="text-center py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-white rounded-3xl shadow-xl gradient-bg text-white mb-10">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4">প্রোগ্রামিং হিরো-ঈদ উৎসব ✨</h1>
+                <p class="mt-4 max-w-2xl text-base sm:text-lg md:text-xl mx-auto opacity-90 leading-relaxed">ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। উৎসবের এই পবিত্র দিনগুলো আপনার এবং আপনার পরিবারের জীবনে বয়ে আনুক অনাবিল শান্তি, সম্প্রীতি ও আনন্দ।<br><br>সালামি তোলা থেকে শুরু করে মজার ফাঁকিবাজি, সুন্দর ঈদ কার্ড আর সোনালী স্মৃতি—সবকিছুই এখন এক ঠিকানায়!</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="bg-white rounded-2xl shadow-lg p-6 text-center border-t-4 border-yellow-400 hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="w-16 h-16 mx-auto bg-yellow-100 text-yellow-500 rounded-full flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-envelope-open-text"></i></div>
                     <h3 class="text-xl font-bold mb-2">ঈদ কার্ড জেনারেটর</h3>
-                    <p class="text-gray-600 mb-4 text-sm">নিজের ছবি আর মেসেজ দিয়ে সুন্দর প্রিমিয়াম কার্ড তৈরি করুন নিমিষেই।</p>
+                    <p class="text-gray-600 mb-4 text-sm">নিজের ছবি আর মেসেজ দিয়ে সুন্দর প্রিমিয়াম কার্ড তৈরি করুন নিমিষেই।</p>
                     <button onclick="navigate('eid-card')" class="w-full bg-yellow-400 text-yellow-900 font-bold py-2 rounded-lg hover:bg-yellow-500 transition">ট্রাই করুন</button>
                 </div>
                 <div class="bg-white rounded-2xl shadow-lg p-6 text-center border-t-4 border-green-500 hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="w-16 h-16 mx-auto bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-qrcode"></i></div>
                     <h3 class="text-xl font-bold mb-2">স্মার্ট সালামি কার্ড</h3>
-                    <p class="text-gray-600 mb-4 text-sm">QR কোড জেনারেট করে স্মার্ট ওয়েতে ডিজিটাল সালামি কালেক্ট করুন!</p>
+                    <p class="text-gray-600 mb-4 text-sm">QR কোড জেনারেট করে স্মার্ট ওয়েতে ডিজিটাল সালামি কালেক্ট করুন!</p>
                     <button onclick="navigate('salami-card')" class="w-full bg-green-500 text-white font-bold py-2 rounded-lg hover:bg-green-600 transition">ট্রাই করুন</button>
                 </div>
                 <div class="bg-white rounded-2xl shadow-lg p-6 text-center border-t-4 border-indigo-500 hover:shadow-xl transition transform hover:-translate-y-1">
                     <div class="w-16 h-16 mx-auto bg-indigo-100 text-indigo-500 rounded-full flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-mask"></i></div>
                     <h3 class="text-xl font-bold mb-2">সালামি প্রাংক</h3>
-                    <p class="text-gray-600 mb-4 text-sm">ভুয়া সালামি কার্ড স্ক্যান করালেই বন্ধুরা দেখবে মজার সব এক্সকিউজ!</p>
+                    <p class="text-gray-600 mb-4 text-sm">ভুয়া সালামি কার্ড স্ক্যান করালেই বন্ধুরা দেখবে মজার সব এক্সকিউজ!</p>
                     <button onclick="navigate('prank-card')" class="w-full bg-indigo-500 text-white font-bold py-2 rounded-lg hover:bg-indigo-600 transition">ট্রাই করুন</button>
                 </div>
                 <div class="bg-white rounded-2xl shadow-lg p-6 text-center border-t-4 border-red-500 hover:shadow-xl transition transform hover:-translate-y-1 lg:col-start-1 lg:col-end-2">
                     <div class="w-16 h-16 mx-auto bg-red-100 text-red-500 rounded-full flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-person-running"></i></div>
                     <h3 class="text-xl font-bold mb-2">সালামি এক্সকিউজ</h3>
-                    <p class="text-gray-600 mb-4 text-sm">সালামি দিতে না চাইলে ফানি সব এক্সকিউজ জেনারেট করে শেয়ার করুন।</p>
+                    <p class="text-gray-600 mb-4 text-sm">সালামি দিতে না চাইলে ফানি সব এক্সকিউজ জেনারেট করে শেয়ার করুন।</p>
                     <button onclick="navigate('excuses')" class="w-full bg-red-500 text-white font-bold py-2 rounded-lg hover:bg-red-600 transition">ট্রাই করুন</button>
                 </div>
                 <div class="bg-white rounded-2xl shadow-lg p-6 text-center border-t-4 border-purple-500 hover:shadow-xl transition transform hover:-translate-y-1 lg:col-start-2 lg:col-end-3">
                     <div class="w-16 h-16 mx-auto bg-purple-100 text-purple-500 rounded-full flex items-center justify-center text-3xl mb-4"><i class="fa-solid fa-book-open"></i></div>
-                    <h3 class="text-xl font-bold mb-2">ঈদ মেমোরি ডায়েরি</h3>
-                    <p class="text-gray-600 mb-4 text-sm">ঈদের মজার কাহিনী শেয়ার করুন এবং অন্যদের গল্পে রিঅ্যাক্ট দিন।</p>
+                    <h3 class="text-xl font-bold mb-2">ঈদ মেমোরি ডায়েরি</h3>
+                    <p class="text-gray-600 mb-4 text-sm">ঈদের মজার কাহিনী শেয়ার করুন এবং অন্যদের গল্পে রিঅ্যাক্ট দিন।</p>
                     <button onclick="navigate('diary')" class="w-full bg-purple-500 text-white font-bold py-2 rounded-lg hover:bg-purple-600 transition">ট্রাই করুন</button>
                 </div>
             </div>
         </section>
 
+        <!-- ================= EID CARD GENERATOR ================= -->
         <section id="eid-card" class="section">
-            <h2 class="text-3xl font-bold text-center mb-8">✨ ঈদ কার্ড জেনারেটর</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-2xl shadow-md">
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8">✨ ঈদ কার্ড জেনারেটর</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Controls -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md">
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">ব্যাকগ্রাউন্ড পছন্দ করুন</label>
-                        <div class="grid grid-cols-5 gap-3">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">ব্যাকগ্রাউন্ড পছন্দ করুন</label>
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3">
                             <div class="relative">
-                                <span class="absolute -top-2 -right-3 bg-red-500 text-white text-[9px] font-bold px-1 rounded shadow-sm z-10 animate-pulse">Popular</span>
-                                <button onclick="setEidBg('eid-bg-1')" class="w-full aspect-square rounded-full eid-bg-1 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
+                                <span class="absolute -top-2 -right-2 sm:-right-3 bg-red-500 text-white text-[8px] sm:text-[9px] font-bold px-1 rounded shadow-sm z-10 animate-pulse">Hot</span>
+                                <button onclick="setEidBg('eid-bg-1')" class="w-full aspect-square rounded-full eid-bg-1 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
                             </div>
-                            <button onclick="setEidBg('eid-bg-2')" class="w-full aspect-square rounded-full eid-bg-2 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setEidBg('eid-bg-3')" class="w-full aspect-square rounded-full eid-bg-3 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setEidBg('eid-bg-4')" class="w-full aspect-square rounded-full eid-bg-4 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setEidBg('eid-bg-5')" class="w-full aspect-square rounded-full eid-bg-5 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
+                            <button onclick="setEidBg('eid-bg-2')" class="w-full aspect-square rounded-full eid-bg-2 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setEidBg('eid-bg-3')" class="w-full aspect-square rounded-full eid-bg-3 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setEidBg('eid-bg-4')" class="w-full aspect-square rounded-full eid-bg-4 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setEidBg('eid-bg-5')" class="w-full aspect-square rounded-full eid-bg-5 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">আপনার ছবি আপলোড করুন</label>
-                        <input type="file" id="eidPhotoInput" accept="image/*" class="w-full p-2 border rounded-lg" onchange="previewImage(event, 'eidPhotoPreview')">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">আপনার ছবি আপলোড করুন <span class="text-red-500">*</span></label>
+                        <input type="file" id="eidPhotoInput" accept="image/*" class="w-full p-2 border rounded-lg text-sm" onchange="previewImage(event, 'eidPhotoPreview')">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">আপনার নাম</label>
-                        <input type="text" id="eidNameInput" placeholder="যেমন: আবির হাসান" class="w-full p-3 border rounded-lg focus:outline-brand" onkeyup="updateText('eidNameInput', 'eidNameDisplay', 'আপনার নাম')">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">আপনার নাম <span class="text-red-500">*</span></label>
+                        <input type="text" id="eidNameInput" placeholder="যেমন: আবির হাসান" class="w-full p-3 border rounded-lg focus:outline-brand text-sm sm:text-base" onkeyup="updateText('eidNameInput', 'eidNameDisplay', 'আপনার নাম')">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">পদবি (ঐচ্ছিক)</label>
-                        <input type="text" id="eidDesigInput" placeholder="যেমন: সফটওয়্যার ইঞ্জিনিয়ার" class="w-full p-3 border rounded-lg focus:outline-brand" onkeyup="updateText('eidDesigInput', 'eidDesigDisplay', '')">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">পদবি (ঐচ্ছিক)</label>
+                        <input type="text" id="eidDesigInput" placeholder="যেমন: সফটওয়্যার ইঞ্জিনিয়ার" class="w-full p-3 border rounded-lg focus:outline-brand text-sm sm:text-base" onkeyup="updateText('eidDesigInput', 'eidDesigDisplay', '')">
                     </div>
                     <div class="mb-6">
-                        <label class="block text-gray-700 font-bold mb-2">শুভেচ্ছা বার্তা</label>
-                        <textarea id="eidMsgInput" rows="3" class="w-full p-3 border rounded-lg focus:outline-brand" onkeyup="updateText('eidMsgInput', 'eidMsgDisplay', 'ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। এই ঈদ বয়ে আনুক অনাবিল আনন্দ।')">ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। এই ঈদ বয়ে আনুক অনাবিল আনন্দ।</textarea>
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">শুভেচ্ছা বার্তা</label>
+                        <textarea id="eidMsgInput" rows="3" class="w-full p-3 border rounded-lg focus:outline-brand text-sm sm:text-base" onkeyup="updateText('eidMsgInput', 'eidMsgDisplay', 'ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। এই ঈদ বয়ে আনুক অনাবিল আনন্দ।')">ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। এই ঈদ বয়ে আনুক অনাবিল আনন্দ।</textarea>
                     </div>
                     
-                    <div class="flex space-x-3">
-                        <button onclick="downloadCard('eid-card-canvas', 'Eid_Card')" class="w-1/2 bg-brand text-white font-bold py-3 rounded-lg hover:bg-red-600 transition shadow-lg flex items-center justify-center">
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                        <button onclick="downloadCard('eid-card-canvas', 'Eid_Card')" class="w-full sm:w-1/2 bg-brand text-white font-bold py-3 rounded-lg hover:bg-red-600 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
                             <i class="fa-solid fa-download mr-2"></i> ডাউনলোড
                         </button>
-                        <button onclick="shareCard('eid-card-canvas', 'Eid_Card')" class="w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
-                            <i class="fa-brands fa-facebook mr-2"></i> শেয়ার
+                        <button onclick="shareCard('eid-card-canvas', 'Eid_Card')" class="w-full sm:w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
+                            <i class="fa-brands fa-facebook mr-2"></i> শেয়ার
                         </button>
                     </div>
                 </div>
 
-                <div class="flex justify-center items-start">
-                    <div id="eid-card-canvas" class="eid-bg-1 w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center relative overflow-hidden">
+                <!-- Preview Area -->
+                <div class="flex justify-center items-start overflow-hidden sm:overflow-visible">
+                    <!-- Adjusted width and max-width for mobile constraint, explicitly added font-family -->
+                    <div id="eid-card-canvas" style="font-family: 'Hind Siliguri', sans-serif;" class="eid-bg-1 w-full max-w-[360px] mx-auto rounded-2xl shadow-2xl p-5 sm:p-6 text-center relative overflow-hidden flex flex-col items-center">
                         <div class="absolute inset-2 border-2 border-current opacity-30 rounded-xl pointer-events-none"></div>
                         
-                        <div class="absolute top-5 left-5 opacity-40 w-12 h-12 flex items-center justify-center">
+                        <!-- Reduced icon size on mobile to prevent overlap -->
+                        <div class="absolute top-4 left-4 opacity-40 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" class="w-full h-full drop-shadow-md">
                                 <path d="M206.8 288L433.2 288C476.7 288 512 252.7 512 209.2C512 183.7 499.7 159.8 478.9 145L329.3 38.6C323.7 34.7 316.3 34.7 310.8 38.6L161.1 145C140.3 159.8 128 183.7 128 209.2C128 252.7 163.3 288 206.8 288zM544 576C579.3 576 608 547.3 608 512L608 288C608 270.3 593.7 256 576 256C558.3 256 544 270.3 544 288L544 336L96 336L96 288C96 270.3 81.7 256 64 256C46.3 256 32 270.3 32 288L32 512C32 547.3 60.7 576 96 576L544 576zM272 448C272 421.5 293.5 400 320 400C346.5 400 368 421.5 368 448L368 528L272 528L272 448z"/>
                             </svg>
                         </div>
-                        <div class="absolute top-5 right-5 opacity-40 w-12 h-12 flex items-center justify-center">
+                        <div class="absolute top-4 right-4 opacity-40 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" class="w-full h-full drop-shadow-md">
                                 <path d="M64 320C64 178.6 178.6 64 320 64C353 64 384.6 70.3 413.6 81.7C421 84.6 425.1 92.4 423.4 100.1C421.7 107.8 414.6 113.1 406.7 112.5C401.9 112.2 397 112 392.1 112C277.2 112 184.1 205.1 184.1 320C184.1 434.9 277.2 528 392.1 528C397 528 401.9 527.8 406.7 527.5C414.6 527 421.7 532.2 423.4 539.9C425.1 547.6 421 555.4 413.6 558.3C384.6 569.7 353 576 320 576C178.6 576 64 461.4 64 320zM439.4 201.4C442.9 194.3 453.1 194.3 456.6 201.4L488.1 265.2C489.5 268 492.2 270 495.3 270.5L565.7 280.7C573.6 281.8 576.7 291.5 571 297.1L520.1 346.7C517.8 348.9 516.8 352.1 517.3 355.2L529.3 425.3C530.6 433.1 522.4 439.1 515.4 435.4L452.4 402.3C449.6 400.8 446.3 400.8 443.5 402.3L380.5 435.4C373.5 439.1 365.2 433.1 366.6 425.3L378.6 355.2C379.1 352.1 378.1 348.9 375.8 346.7L325 297.1C319.3 291.5 322.4 281.9 330.3 280.7L400.7 270.5C403.8 270 406.5 268.1 407.9 265.2L439.4 201.4z"/>
                             </svg>
                         </div>
                         
-                        <h3 class="text-3xl font-extrabold mb-4 mt-2 drop-shadow-md tracking-wider">ঈদ মোবারক</h3>
-                        <div class="w-32 h-32 mx-auto bg-white rounded-full mb-4 shadow-lg p-1 relative z-10">
+                        <!-- Added whitespace-nowrap to keep heading in one line -->
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4 mt-12 sm:mt-10 drop-shadow-md tracking-wide w-full whitespace-nowrap px-2">ঈদ মোবারক</h3>
+                        
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto bg-white rounded-full mb-4 shadow-lg p-1 relative z-10 flex-shrink-0">
                             <div class="w-full h-full rounded-full overflow-hidden relative border-2 border-current flex items-center justify-center bg-gray-100">
                                 <img id="eidPhotoPreview" src="https://via.placeholder.com/300?text=Photo" class="w-full h-full object-cover" style="image-rendering: high-quality;" crossorigin="anonymous" alt="Profile">
                             </div>
                         </div>
-                        <div class="relative z-10 bg-black/20 p-4 rounded-xl backdrop-blur-sm border border-white/10 mb-4">
-                            <p id="eidMsgDisplay" class="text-sm font-medium leading-relaxed">ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। এই ঈদ বয়ে আনুক অনাবিল আনন্দ।</p>
+                        
+                        <div class="w-full relative z-10 bg-black/20 p-3 sm:p-4 rounded-xl backdrop-blur-sm border border-white/10 mb-4">
+                            <p id="eidMsgDisplay" class="text-xs sm:text-sm font-medium leading-relaxed break-words">ঈদ মোবারক! তাকাব্বালাল্লাহু মিন্না ওয়া মিনকুম। এই ঈদ বয়ে আনুক অনাবিল আনন্দ।</p>
                         </div>
-                        <div class="mt-4 border-t border-current pt-4 opacity-90 relative z-10">
-                            <p class="text-xs mb-1">শুভেচ্ছান্তে,</p>
-                            <h4 id="eidNameDisplay" class="text-xl font-bold uppercase tracking-wider">আপনার নাম</h4>
-                            <p id="eidDesigDisplay" class="text-sm opacity-80 mt-1 hidden"></p>
+                        
+                        <div class="w-full mt-2 sm:mt-4 border-t border-current pt-3 sm:pt-4 opacity-90 relative z-10">
+                            <p class="text-[10px] sm:text-xs mb-1">শুভেচ্ছান্তে,</p>
+                            <h4 id="eidNameDisplay" class="text-lg sm:text-xl font-bold uppercase tracking-wider break-words px-2">আপনার নাম</h4>
+                            <p id="eidDesigDisplay" class="text-xs sm:text-sm opacity-80 mt-1 hidden break-words"></p>
                         </div>
-                        <div class="mt-6 text-[10px] opacity-50 relative z-10">Created by Programming Hero-Eid Utshob</div>
+                        
+                        <div class="mt-4 sm:mt-6 text-[9px] sm:text-[10px] opacity-50 relative z-10">Created by Programming Hero-Eid Utshob</div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ================= SALAMI CARD GENERATOR ================= -->
         <section id="salami-card" class="section">
-            <h2 class="text-3xl font-bold text-center mb-8 text-green-600">💸 স্মার্ট সালামি কালেক্টর</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-green-500">
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-green-600">💸 স্মার্ট সালামি কালেক্টর</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Controls -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md border-t-4 border-green-500">
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">ব্যাকগ্রাউন্ড পছন্দ করুন</label>
-                        <div class="grid grid-cols-5 gap-3">
-                            <button onclick="setSalamiBg('eid-bg-6')" class="w-full aspect-square rounded-full eid-bg-6 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setSalamiBg('eid-bg-7')" class="w-full aspect-square rounded-full eid-bg-7 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setSalamiBg('eid-bg-8')" class="w-full aspect-square rounded-full eid-bg-8 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setSalamiBg('eid-bg-9')" class="w-full aspect-square rounded-full eid-bg-9 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setSalamiBg('eid-bg-10')" class="w-full aspect-square rounded-full eid-bg-10 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-110 transition-transform"></button>
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">ব্যাকগ্রাউন্ড পছন্দ করুন</label>
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                            <button onclick="setSalamiBg('eid-bg-6')" class="w-full aspect-square rounded-full eid-bg-6 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setSalamiBg('eid-bg-7')" class="w-full aspect-square rounded-full eid-bg-7 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setSalamiBg('eid-bg-8')" class="w-full aspect-square rounded-full eid-bg-8 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setSalamiBg('eid-bg-9')" class="w-full aspect-square rounded-full eid-bg-9 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setSalamiBg('eid-bg-10')" class="w-full aspect-square rounded-full eid-bg-10 border-2 border-gray-300 focus:border-brand shadow-sm hover:scale-105 transition-transform"></button>
                         </div>
                     </div>
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">আপনার ছবি</label>
-                        <input type="file" accept="image/*" class="w-full p-2 border rounded-lg" onchange="previewImage(event, 'salamiPhotoPreview')">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">আপনার ছবি <span class="text-red-500">*</span></label>
+                        <input type="file" accept="image/*" class="w-full p-2 border rounded-lg text-sm" onchange="previewImage(event, 'salamiPhotoPreview')">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">মোবাইল নাম্বার (বিকাশ/নগদ)</label>
-                        <input type="text" id="phoneInput" placeholder="017XXXXXXXX (Bkash/Nagad)" class="w-full p-3 border rounded-lg" onkeyup="updateSalamiPhone()">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">মোবাইল নাম্বার (বিকাশ/নগদ) <span class="text-red-500">*</span></label>
+                        <input type="text" id="phoneInput" placeholder="017XXXXXXXX" class="w-full p-3 border rounded-lg text-sm sm:text-base" onkeyup="updateSalamiPhone()">
                     </div>
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">অথবা, নিজের বিকাশ QR কোড আপলোড করুন</label>
-                        <input type="file" accept="image/*" class="w-full p-2 border rounded-lg" onchange="handleQrUpload(event)">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">অথবা, নিজের বিকাশ QR কোড আপলোড করুন</label>
+                        <input type="file" accept="image/*" class="w-full p-2 border rounded-lg text-sm" onchange="handleQrUpload(event)">
                     </div>
                     <div class="mb-6">
-                        <label class="block text-gray-700 font-bold mb-2">ফানি মেসেজ</label>
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">ফানি মেসেজ</label>
                         <div class="flex space-x-2">
-                            <textarea id="salamiMsgInput" rows="2" class="w-full p-3 border rounded-lg focus:outline-brand" onkeyup="updateText('salamiMsgInput', 'salamiMsgDisplay', 'বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨')">বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨</textarea>
-                            <button onclick="generateRandomSalamiMsg()" class="bg-gray-200 text-gray-700 px-4 rounded-lg hover:bg-gray-300 transition" title="রেন্ডম মেসেজ">
+                            <textarea id="salamiMsgInput" rows="2" class="w-full p-3 border rounded-lg focus:outline-brand text-sm sm:text-base" onkeyup="updateText('salamiMsgInput', 'salamiMsgDisplay', 'বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨')">বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨</textarea>
+                            <button onclick="generateRandomSalamiMsg()" class="bg-gray-200 text-gray-700 px-3 sm:px-4 rounded-lg hover:bg-gray-300 transition shrink-0" title="রেন্ডম মেসেজ">
                                 <i class="fa-solid fa-shuffle"></i>
                             </button>
                         </div>
                     </div>
                     
-                    <div class="flex space-x-3">
-                        <button onclick="downloadCard('salami-card-canvas', 'Salami_Card')" class="w-1/2 bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition shadow-lg flex items-center justify-center">
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                        <button onclick="downloadCard('salami-card-canvas', 'Salami_Card')" class="w-full sm:w-1/2 bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
                             <i class="fa-solid fa-download mr-2"></i> ডাউনলোড
                         </button>
-                        <button onclick="shareCard('salami-card-canvas', 'Salami_Card')" class="w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
-                            <i class="fa-brands fa-facebook mr-2"></i> শেয়ার
+                        <button onclick="shareCard('salami-card-canvas', 'Salami_Card')" class="w-full sm:w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
+                            <i class="fa-brands fa-facebook mr-2"></i> শেয়ার
                         </button>
                     </div>
                 </div>
 
-                <div class="flex justify-center items-start">
-                    <div id="salami-card-canvas" class="eid-bg-6 w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center relative overflow-hidden flex flex-col items-center">
+                <!-- Preview Area -->
+                <div class="flex justify-center items-start overflow-hidden sm:overflow-visible">
+                    <div id="salami-card-canvas" style="font-family: 'Hind Siliguri', sans-serif;" class="eid-bg-6 w-full max-w-[360px] mx-auto rounded-2xl shadow-2xl p-5 sm:p-6 text-center relative overflow-hidden flex flex-col items-center">
                         <div class="absolute inset-2 border-2 border-white/30 rounded-xl pointer-events-none"></div>
                         
-                        <div class="absolute top-5 left-5 opacity-40 w-10 h-10 flex items-center justify-center text-white">
+                        <div class="absolute top-4 left-4 opacity-40 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" class="w-full h-full drop-shadow-md">
                                 <path d="M206.8 288L433.2 288C476.7 288 512 252.7 512 209.2C512 183.7 499.7 159.8 478.9 145L329.3 38.6C323.7 34.7 316.3 34.7 310.8 38.6L161.1 145C140.3 159.8 128 183.7 128 209.2C128 252.7 163.3 288 206.8 288zM544 576C579.3 576 608 547.3 608 512L608 288C608 270.3 593.7 256 576 256C558.3 256 544 270.3 544 288L544 336L96 336L96 288C96 270.3 81.7 256 64 256C46.3 256 32 270.3 32 288L32 512C32 547.3 60.7 576 96 576L544 576zM272 448C272 421.5 293.5 400 320 400C346.5 400 368 421.5 368 448L368 528L272 528L272 448z"/>
                             </svg>
                         </div>
 
-                        <div class="absolute top-5 right-5 opacity-40 w-10 h-10 flex items-center justify-center text-white">
+                        <div class="absolute top-4 right-4 opacity-40 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-white">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" class="w-full h-full drop-shadow-md">
                                 <path d="M64 320C64 178.6 178.6 64 320 64C353 64 384.6 70.3 413.6 81.7C421 84.6 425.1 92.4 423.4 100.1C421.7 107.8 414.6 113.1 406.7 112.5C401.9 112.2 397 112 392.1 112C277.2 112 184.1 205.1 184.1 320C184.1 434.9 277.2 528 392.1 528C397 528 401.9 527.8 406.7 527.5C414.6 527 421.7 532.2 423.4 539.9C425.1 547.6 421 555.4 413.6 558.3C384.6 569.7 353 576 320 576C178.6 576 64 461.4 64 320zM439.4 201.4C442.9 194.3 453.1 194.3 456.6 201.4L488.1 265.2C489.5 268 492.2 270 495.3 270.5L565.7 280.7C573.6 281.8 576.7 291.5 571 297.1L520.1 346.7C517.8 348.9 516.8 352.1 517.3 355.2L529.3 425.3C530.6 433.1 522.4 439.1 515.4 435.4L452.4 402.3C449.6 400.8 446.3 400.8 443.5 402.3L380.5 435.4C373.5 439.1 365.2 433.1 366.6 425.3L378.6 355.2C379.1 352.1 378.1 348.9 375.8 346.7L325 297.1C319.3 291.5 322.4 281.9 330.3 280.7L400.7 270.5C403.8 270 406.5 268.1 407.9 265.2L439.4 201.4z"/>
                             </svg>
                         </div>
                         
-                        <h3 class="text-3xl font-extrabold mb-4 mt-2 text-white drop-shadow-md tracking-wider">সালামি দিন!</h3>
+                        <!-- Added whitespace-nowrap to keep heading in one line -->
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-3 mt-10 text-white drop-shadow-md tracking-wide w-full whitespace-nowrap">সালামি দিন!</h3>
                         
-                        <div class="w-28 h-28 bg-gray-200 rounded-full overflow-hidden border-4 border-white shadow-xl relative z-10 flex-shrink-0 flex items-center justify-center">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 bg-gray-200 rounded-full overflow-hidden border-4 border-white shadow-xl relative z-10 flex-shrink-0 flex items-center justify-center">
                             <img id="salamiPhotoPreview" src="https://via.placeholder.com/200?text=Me" class="w-full h-full object-cover" style="image-rendering: high-quality;" crossorigin="anonymous" alt="Me">
                         </div>
                         
-                        <div class="w-28 h-28 bg-white border-2 border-white rounded-xl overflow-hidden mt-5 shadow-lg flex-shrink-0 flex items-center justify-center p-1 z-10">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 bg-white border-2 border-white rounded-xl overflow-hidden mt-4 shadow-lg flex-shrink-0 flex items-center justify-center p-1 z-10">
                             <img id="qrPreview" src="https://quickchart.io/qr?text=017XXXXXXXX&size=150&margin=1" class="w-full h-full object-contain" crossorigin="anonymous" alt="QR">
                         </div>
                         
-                        <div class="bg-white/20 backdrop-blur-md rounded-lg px-4 py-2 mt-4 z-10 border border-white/30 w-full text-center shadow-sm">
-                            <p class="text-xs text-white/80 mb-1">বিকাশ/নগদ নাম্বার</p>
-                            <p id="phoneDisplay" class="font-bold text-xl text-white tracking-widest drop-shadow-md">017XXXXXXXX</p>
+                        <div class="w-full bg-white/20 backdrop-blur-md rounded-lg px-3 py-2 mt-4 z-10 border border-white/30 text-center shadow-sm">
+                            <p class="text-[10px] sm:text-xs text-white/80 mb-1">বিকাশ/নগদ নাম্বার</p>
+                            <p id="phoneDisplay" class="font-bold text-lg sm:text-xl text-white tracking-widest drop-shadow-md break-words">017XXXXXXXX</p>
                         </div>
 
                         <div class="w-full z-10 mt-3 flex-grow flex flex-col justify-center">
-                            <p id="salamiMsgDisplay" class="text-sm font-bold text-white bg-black/20 p-3 rounded-lg border border-white/20 text-center leading-relaxed drop-shadow-md transition-opacity duration-300">
-                                বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨
+                            <p id="salamiMsgDisplay" class="text-xs sm:text-sm font-bold text-white bg-black/20 p-2 sm:p-3 rounded-lg border border-white/20 text-center leading-relaxed drop-shadow-md transition-opacity duration-300 break-words">
+                                বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨
                             </p>
                         </div>
 
-                        <div class="mt-4 text-[10px] text-white/50 relative z-10 font-medium">Created by Programming Hero-Eid Utshob</div>
+                        <div class="mt-4 text-[9px] sm:text-[10px] text-white/50 relative z-10 font-medium">Created by Programming Hero-Eid Utshob</div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ================= PRANK CARD GENERATOR (NEW) ================= -->
         <section id="prank-card" class="section">
-            <h2 class="text-3xl font-bold text-center mb-8 text-indigo-600">🎭 সালামি প্রাংক কার্ড</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-indigo-500">
-                    <p class="text-gray-600 mb-4 text-sm font-medium bg-indigo-50 p-3 rounded-lg border border-indigo-100">
-                        <i class="fa-solid fa-lightbulb text-indigo-500 mr-2"></i>বন্ধুদের বোকা বানানোর দারুণ উপায়! এই কার্ডটি স্ক্যান করলে তারা রেন্ডম এক্সকিউজ দেখবে, আর আপনি চাইলে নিজের ইচ্ছেমতো মেসেজও সেট করতে পারেন।
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-indigo-600">🎭 সালামি প্রাংক কার্ড</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Controls -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md border-t-4 border-indigo-500">
+                    <p class="text-gray-600 mb-4 text-xs sm:text-sm font-medium bg-indigo-50 p-3 rounded-lg border border-indigo-100">
+                        <i class="fa-solid fa-lightbulb text-indigo-500 mr-2"></i>বন্ধুদের বোকা বানানোর দারুণ উপায়! এই কার্ডটি স্ক্যান করলে তারা রেন্ডম এক্সকিউজ দেখবে, আর আপনি চাইলে নিজের ইচ্ছেমতো মেসেজও সেট করতে পারেন।
                     </p>
                     
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">গোপন মেসেজ (ঐচ্ছিক)</label>
-                        <input type="text" id="prankMsgInput" placeholder="ফাঁকা রাখলে প্রতিবার আলাদা ফানি এক্সকিউজ আসবে..." class="w-full p-3 border rounded-lg focus:outline-indigo-500" onkeyup="updatePrankQR()">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">গোপন মেসেজ (ঐচ্ছিক)</label>
+                        <input type="text" id="prankMsgInput" placeholder="ফাঁকা রাখলে প্রতিবার আলাদা ফানি এক্সকিউজ আসবে..." class="w-full p-3 border rounded-lg focus:outline-indigo-500 text-sm sm:text-base" onkeyup="updatePrankQR()">
                     </div>
 
                     <div class="mb-4">
-                        <label class="block text-gray-700 font-bold mb-2">ক্যাপশন লেখা</label>
-                        <input type="text" id="prankCaptionInput" value=" স্ক্যান করুন,সালামি বুঝে নিন" class="w-full p-3 border rounded-lg focus:outline-indigo-500" onkeyup="updateText('prankCaptionInput', 'prankCaptionDisplay', 'আপনার ফোনের ক্যামেরা দিয়ে স্ক্যান করে সালামি বুঝে নিন')">
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">ক্যাপশন লেখা</label>
+                        <input type="text" id="prankCaptionInput" value="স্ক্যান করুন, সালামি বুঝে নিন" class="w-full p-3 border rounded-lg focus:outline-indigo-500 text-sm sm:text-base" onkeyup="updateText('prankCaptionInput', 'prankCaptionDisplay', 'আপনার ফোনের ক্যামেরা দিয়ে স্ক্যান করে সালামি বুঝে নিন')">
                     </div>
                     
                     <div class="mb-6">
-                        <label class="block text-gray-700 font-bold mb-2">ব্যাকগ্রাউন্ড স্টাইল</label>
-                        <div class="grid grid-cols-5 gap-3">
-                            <button onclick="setPrankBg('eid-bg-1')" class="w-full aspect-square rounded-full eid-bg-1 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setPrankBg('eid-bg-3')" class="w-full aspect-square rounded-full eid-bg-3 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setPrankBg('eid-bg-6')" class="w-full aspect-square rounded-full eid-bg-6 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setPrankBg('eid-bg-7')" class="w-full aspect-square rounded-full eid-bg-7 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-110 transition-transform"></button>
-                            <button onclick="setPrankBg('eid-bg-8')" class="w-full aspect-square rounded-full eid-bg-8 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-110 transition-transform"></button>
+                        <label class="block text-gray-700 font-bold mb-2 text-sm sm:text-base">ব্যাকগ্রাউন্ড স্টাইল</label>
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                            <button onclick="setPrankBg('eid-bg-1')" class="w-full aspect-square rounded-full eid-bg-1 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setPrankBg('eid-bg-3')" class="w-full aspect-square rounded-full eid-bg-3 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setPrankBg('eid-bg-6')" class="w-full aspect-square rounded-full eid-bg-6 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setPrankBg('eid-bg-7')" class="w-full aspect-square rounded-full eid-bg-7 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-105 transition-transform"></button>
+                            <button onclick="setPrankBg('eid-bg-8')" class="w-full aspect-square rounded-full eid-bg-8 border-2 border-gray-300 focus:border-indigo-500 shadow-sm hover:scale-105 transition-transform"></button>
                         </div>
                     </div>
 
-                    <div class="flex space-x-3">
-                        <button onclick="downloadCard('prank-card-canvas', 'Salami_Prank')" class="w-1/2 bg-indigo-500 text-white font-bold py-3 rounded-lg hover:bg-indigo-600 transition shadow-lg flex items-center justify-center">
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
+                        <button onclick="downloadCard('prank-card-canvas', 'Salami_Prank')" class="w-full sm:w-1/2 bg-indigo-500 text-white font-bold py-3 rounded-lg hover:bg-indigo-600 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
                             <i class="fa-solid fa-download mr-2"></i> ডাউনলোড
                         </button>
-                        <button onclick="shareCard('prank-card-canvas', 'Salami_Prank')" class="w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
-                            <i class="fa-brands fa-facebook mr-2"></i> শেয়ার
+                        <button onclick="shareCard('prank-card-canvas', 'Salami_Prank')" class="w-full sm:w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
+                            <i class="fa-brands fa-facebook mr-2"></i> শেয়ার
                         </button>
                     </div>
                 </div>
 
-                <div class="flex justify-center items-start">
-                    <div id="prank-card-canvas" class="eid-bg-3 w-full max-w-sm rounded-2xl shadow-2xl p-8 text-center relative overflow-hidden flex flex-col items-center">
+                <!-- Preview Area -->
+                <div class="flex justify-center items-start overflow-hidden sm:overflow-visible">
+                    <div id="prank-card-canvas" style="font-family: 'Hind Siliguri', sans-serif;" class="eid-bg-3 w-full max-w-[360px] mx-auto rounded-2xl shadow-2xl p-6 sm:p-8 text-center relative overflow-hidden flex flex-col items-center">
                         <div class="absolute inset-2 border-2 border-white/30 rounded-xl pointer-events-none"></div>
                         
-                        <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg shadow-md">
+                        <div class="absolute top-0 right-0 bg-red-500 text-white text-[10px] sm:text-xs font-bold px-3 py-1 rounded-bl-lg shadow-md">
                             EID GIFT
                         </div>
 
-                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-4xl mb-4 shadow-sm backdrop-blur-sm border border-white/40 mt-2">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white/20 rounded-full flex items-center justify-center text-3xl sm:text-4xl mb-3 shadow-sm backdrop-blur-sm border border-white/40 mt-4 sm:mt-2">
                             🎁
                         </div>
                         
-                        <h3 class="text-3xl font-extrabold mb-2 text-white drop-shadow-md tracking-wider">সালামি নিন!</h3>
-                        <p class="text-white/80 text-sm mb-6 font-medium">নিচের QR কোডটি স্ক্যান করুন</p>
+                        <!-- Added whitespace-nowrap to keep heading in one line -->
+                        <h3 class="text-2xl sm:text-3xl font-extrabold mb-1 sm:mb-2 text-white drop-shadow-md tracking-wide w-full whitespace-nowrap">সালামি নিন!</h3>
+                        <p class="text-white/80 text-xs sm:text-sm mb-4 sm:mb-6 font-medium">নিচের QR কোডটি স্ক্যান করুন</p>
                         
-                        <div class="w-44 h-44 bg-white border-4 border-white rounded-2xl overflow-hidden shadow-2xl flex-shrink-0 flex items-center justify-center p-2 z-10 relative">
+                        <!-- Prank QR Code -->
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 bg-white border-4 border-white rounded-2xl overflow-hidden shadow-2xl flex-shrink-0 flex items-center justify-center p-2 z-10 relative">
                             <img id="prankQrPreview" src="https://quickchart.io/qr?text=https://ph-eid-utshob.web.app?prank=1&size=200&margin=0" class="w-full h-full object-contain" crossorigin="anonymous" alt="QR">
                         </div>
                         
-                        <div class="bg-black/20 backdrop-blur-md rounded-lg p-3 mt-6 z-10 border border-white/10 w-full text-center shadow-sm">
-                            <p id="prankCaptionDisplay" class="text-xs text-white font-semibold opacity-90 leading-relaxed">স্ক্যান করুন, সালামি বুঝে নিন</p>
+                        <div class="w-full bg-black/20 backdrop-blur-md rounded-lg p-2 sm:p-3 mt-5 sm:mt-6 z-10 border border-white/10 text-center shadow-sm">
+                            <p id="prankCaptionDisplay" class="text-[11px] sm:text-xs text-white font-semibold opacity-90 leading-relaxed break-words px-1">স্ক্যান করুন, সালামি বুঝে নিন</p>
                         </div>
 
-                        <div class="mt-5 text-[10px] text-white/50 relative z-10 font-medium">Created by Programming Hero-Eid Utshob</div>
+                        <div class="mt-4 sm:mt-5 text-[9px] sm:text-[10px] text-white/50 relative z-10 font-medium">Created by Programming Hero-Eid Utshob</div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- ================= EXCUSE GENERATOR ================= -->
         <section id="excuses" class="section">
-            <h2 class="text-3xl font-bold text-center mb-4 text-red-500">🏃‍♂️ সালামি এস্কেপ প্ল্যান</h2>
-            <p class="text-center text-gray-600 mb-8">বড় ভাই/বোন বা মামা-চাচাদের জন্য স্পেশাল! ক্লিক করুন আর এক্সকিউজ খুঁজুন।</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-3 sm:mb-4 text-red-500">🏃‍♂️ সালামি এস্কেপ প্ল্যান</h2>
+            <p class="text-center text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base px-4">বড় ভাই/বোন বা মামা-চাচাদের জন্য স্পেশাল! ক্লিক করুন আর এক্সকিউজ খুঁজুন।</p>
             
-            <div class="max-w-md mx-auto">
-                <div id="excuse-canvas" class="card-bg-2 p-8 rounded-3xl shadow-2xl text-center relative mb-6 min-h-[250px] flex flex-col justify-center items-center">
-                    <div class="w-10 h-10 text-white/50 absolute top-6 left-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg></div>
-                    <p id="excuseText" class="text-2xl font-bold text-gray-800 relative z-10 leading-snug">
+            <div class="max-w-md mx-auto w-full px-2 sm:px-0">
+                <div id="excuse-canvas" style="font-family: 'Hind Siliguri', sans-serif;" class="card-bg-2 p-6 sm:p-8 rounded-3xl shadow-2xl text-center relative mb-6 min-h-[220px] sm:min-h-[250px] flex flex-col justify-center items-center w-full max-w-[360px] mx-auto overflow-hidden">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 text-white/50 absolute top-4 left-4 sm:top-6 sm:left-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M0 216C0 149.7 53.7 96 120 96h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V320 288 216zm256 0c0-66.3 53.7-120 120-120h8c17.7 0 32 14.3 32 32s-14.3 32-32 32h-8c-30.9 0-56 25.1-56 56v8h64c35.3 0 64 28.7 64 64v64c0 35.3-28.7 64-64 64H320c-35.3 0-64-28.7-64-64V320 288 216z"/></svg></div>
+                    
+                    <p id="excuseText" class="text-xl sm:text-2xl font-bold text-gray-800 relative z-10 leading-snug px-6 sm:px-8 w-full break-words">
                         "আরে ভাই, ভাংতি নাই! কালকে দিমুনে।"
                     </p>
-                    <div class="w-10 h-10 text-white/50 absolute bottom-6 right-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M448 296c0 66.3-53.7 120-120 120h-8c-17.7 0-32-14.3-32-32s14.3-32 32-32h8c30.9 0 56-25.1 56-56v-8H320c-35.3 0-64-28.7-64-64V128c0-35.3 28.7-64 64-64h64c35.3 0 64 28.7 64 64v32 32 104zM192 296c0 66.3-53.7 120-120 120h-8c-17.7 0-32-14.3-32-32s14.3-32 32-32h8c30.9 0 56-25.1 56-56v-8H64c-35.3 0-64-28.7-64-64V128c0-35.3 28.7-64 64-64h64c35.3 0 64 28.7 64 64v32 32 104z"/></svg></div>
-                    <div class="absolute bottom-3 right-0 left-0 text-[10px] text-gray-600 opacity-60">Created by Programming Hero-Eid Utshob</div>
+                    
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 text-white/50 absolute bottom-6 right-4 sm:bottom-6 sm:right-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor"><path d="M448 296c0 66.3-53.7 120-120 120h-8c-17.7 0-32-14.3-32-32s14.3-32 32-32h8c30.9 0 56-25.1 56-56v-8H320c-35.3 0-64-28.7-64-64V128c0-35.3 28.7-64 64-64h64c35.3 0 64 28.7 64 64v32 32 104zM192 296c0 66.3-53.7 120-120 120h-8c-17.7 0-32-14.3-32-32s14.3-32 32-32h8c30.9 0 56-25.1 56-56v-8H64c-35.3 0-64-28.7-64-64V128c0-35.3 28.7-64 64-64h64c35.3 0 64 28.7 64 64v32 32 104z"/></svg></div>
+                    <div class="absolute bottom-2 right-0 left-0 text-[9px] sm:text-[10px] text-gray-600 opacity-60">Created by Programming Hero-Eid Utshob</div>
                 </div>
                 
-                <div class="flex space-x-3">
-                    <button onclick="generateExcuse()" class="w-1/2 bg-gray-900 text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition shadow-lg flex items-center justify-center">
+                <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 max-w-[360px] mx-auto">
+                    <button onclick="generateExcuse()" class="w-full sm:w-1/2 bg-gray-900 text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
                         <i class="fa-solid fa-shuffle mr-2"></i> নতুন এক্সকিউজ
                     </button>
-                    <button onclick="shareCard('excuse-canvas', 'Salami_Excuse')" class="w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
-                        <i class="fa-brands fa-facebook mr-2"></i> শেয়ার করুন
+                    <button onclick="shareCard('excuse-canvas', 'Salami_Excuse')" class="w-full sm:w-1/2 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center text-sm sm:text-base">
+                        <i class="fa-brands fa-facebook mr-2"></i> শেয়ার করুন
                     </button>
                 </div>
             </div>
         </section>
 
+        <!-- ================= EID MEMORY DIARY ================= -->
         <section id="diary" class="section">
-            <div class="max-w-3xl mx-auto">
-                <div class="text-center mb-8">
-                    <h2 class="text-3xl font-bold text-purple-600">📖 ঈদ মেমোরি ডায়েরি</h2>
-                    <p class="text-gray-600 mt-2">ঈদের দিনের মজার ঘটনা, ছবি তোলার কাহিনী বা গরুর হাটের স্মৃতি শেয়ার করুন সবার সাথে!</p>
+            <div class="max-w-3xl mx-auto px-2 sm:px-0">
+                <div class="text-center mb-6 sm:mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-purple-600">📖 ঈদ মেমোরি ডায়েরি</h2>
+                    <p class="text-gray-600 mt-2 text-sm sm:text-base">ঈদের দিনের মজার ঘটনা, ছবি তোলার কাহিনী বা গরুর হাটের স্মৃতি শেয়ার করুন সবার সাথে!</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl shadow-md mb-8 border border-purple-100">
-                    <input type="text" id="memoryName" placeholder="আপনার নাম..." class="w-full p-3 mb-3 border border-gray-300 rounded-lg focus:outline-purple-500">
-                    <textarea id="memoryText" rows="3" placeholder="ঈদের দিনের মজার কোনো ঘটনা লিখুন..." class="w-full p-3 border border-gray-300 rounded-lg mb-3 focus:outline-purple-500"></textarea>
-                    <button onclick="postMemory()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition float-right">পোস্ট করুন</button>
+                <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md mb-8 border border-purple-100">
+                    <input type="text" id="memoryName" placeholder="আপনার নাম..." class="w-full p-3 mb-3 border border-gray-300 rounded-lg focus:outline-purple-500 text-sm sm:text-base">
+                    <textarea id="memoryText" rows="3" placeholder="ঈদের দিনের মজার কোনো ঘটনা লিখুন..." class="w-full p-3 border border-gray-300 rounded-lg mb-3 focus:outline-purple-500 text-sm sm:text-base"></textarea>
+                    <button onclick="postMemory()" class="w-full sm:w-auto bg-purple-600 text-white px-6 py-3 sm:py-2 rounded-lg font-bold hover:bg-purple-700 transition float-right text-sm sm:text-base">পোস্ট করুন</button>
                     <div class="clear-both"></div>
                 </div>
-                <div id="memoryFeed" class="space-y-6"></div>
+                <div id="memoryFeed" class="space-y-4 sm:space-y-6"></div>
             </div>
         </section>
 
     </main>
 
-    <footer id="main-footer" class="bg-white border-t py-6 mt-12">
-        <div class="text-center text-gray-500 text-sm">
+    <!-- Footer -->
+    <footer id="main-footer" class="bg-white border-t py-6 mt-8 sm:mt-12">
+        <div class="text-center text-gray-500 text-xs sm:text-sm">
             <p>&copy; 2026 Programming Hero-Eid Utshob. All rights reserved.</p>
             <p class="mt-1">মজা করার জন্য তৈরি করা একটি প্রজেক্ট।</p>
         </div>
     </footer>
 
+    <!-- Scripts for Logic -->
     <script>
         const excuses = [
             "আরে ভাই, ভাংতি নাই! কালকে দিমুনে।",
-            "তুই তো এখন বড় হয়ে গেছিস, তুই আমাকে দিবি!",
-            "বিয়ের পর ডাবল সালামি দিবো, কথা দিলাম।",
+            "তুই তো এখন বড় হয়ে গেছিস, তুই আমাকে দিবি!",
+            "বিয়ের পর ডাবল সালামি দিবো, কথা দিলাম।",
             "ব্যাংকে সব টাকা লক করা, বিকাশে লিমিট শেষ!",
-            "আগে তো পা ছুঁয়ে সালাম করবি, তারপর না সালামি!",
+            "আগে তো পা ছুঁয়ে সালাম করবি, তারপর না সালামি!",
             "বিকাশের পিন ভুলে গেছি রে ভাই।",
-            "ঈদের দিন টাকা ধরতে নেই, পাপ হয়!",
+            "ঈদের দিন টাকা ধরতে নেই, পাপ হয়!",
             "তুই তো এবার জিপিএ ৫ পাস নাই, কিসের সালামি?",
             "আমি নিজেই তো সালামি পাই নাই এখনো!",
             "গরুর মাংস বেশি খাস না, আর সালামিও চাস না।"
@@ -450,19 +493,19 @@
                 
                 document.body.innerHTML = `
                     <div class="min-h-screen flex items-center justify-center p-4 bg-gray-900 font-sans relative">
-                        <div class="absolute top-10 left-10 text-white/10 text-6xl rotate-12"><i class="fa-solid fa-face-laugh-squint"></i></div>
-                        <div class="absolute bottom-10 right-10 text-white/10 text-6xl -rotate-12"><i class="fa-solid fa-face-laugh-beam"></i></div>
+                        <div class="absolute top-10 left-10 text-white/10 text-5xl sm:text-6xl rotate-12"><i class="fa-solid fa-face-laugh-squint"></i></div>
+                        <div class="absolute bottom-10 right-10 text-white/10 text-5xl sm:text-6xl -rotate-12"><i class="fa-solid fa-face-laugh-beam"></i></div>
                         
-                        <div class="max-w-md w-full bg-white rounded-3xl shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden text-center p-8 border-t-8 border-brand relative z-10">
-                            <div class="text-7xl mb-4">😂</div>
-                            <h2 class="text-4xl font-extrabold text-gray-800 mb-2">ধরা খাইলেন!</h2>
-                            <p class="text-gray-500 mb-6 font-medium">সালামি পাওয়ার আশা বৃথা...</p>
+                        <div class="max-w-md w-full bg-white rounded-3xl shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden text-center p-6 sm:p-8 border-t-8 border-brand relative z-10">
+                            <div class="text-6xl sm:text-7xl mb-4">😂</div>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-2">ধরা খাইলেন!</h2>
+                            <p class="text-gray-500 mb-6 font-medium text-sm sm:text-base">সালামি পাওয়ার আশা বৃথা...</p>
                             
-                            <div class="bg-red-50 p-6 rounded-2xl mb-8 border border-red-100 shadow-inner">
-                                <p class="text-2xl font-bold text-brand leading-snug">"${displayMsg}"</p>
+                            <div class="bg-red-50 p-5 sm:p-6 rounded-2xl mb-8 border border-red-100 shadow-inner">
+                                <p class="text-xl sm:text-2xl font-bold text-brand leading-snug">"${displayMsg}"</p>
                             </div>
                             
-                            <button onclick="window.location.href=window.location.href.split('?')[0]" class="bg-gray-900 text-white font-bold py-4 px-8 rounded-xl hover:bg-gray-800 transition w-full shadow-lg flex items-center justify-center text-lg">
+                            <button onclick="window.location.href=window.location.href.split('?')[0]" class="bg-gray-900 text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl hover:bg-gray-800 transition w-full shadow-lg flex items-center justify-center text-sm sm:text-lg">
                                 <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> আপনিও বন্ধুদের প্রাংক করুন!
                             </button>
                         </div>
@@ -514,14 +557,38 @@
             }
         }
 
+        // ================= VALIDATION LOGIC =================
+        function validateInputs(canvasId) {
+            if (canvasId === 'eid-card-canvas') {
+                const name = document.getElementById('eidNameInput').value.trim();
+                const photoSrc = document.getElementById('eidPhotoPreview').src;
+                if (!name || photoSrc.includes('via.placeholder.com')) {
+                    alert("দয়া করে আপনার ছবি আপলোড করুন এবং নাম লিখুন!");
+                    return false;
+                }
+            } else if (canvasId === 'salami-card-canvas') {
+                const phone = document.getElementById('phoneInput').value.trim();
+                const photoSrc = document.getElementById('salamiPhotoPreview').src;
+                if (!phone || photoSrc.includes('via.placeholder.com')) {
+                    alert("দয়া করে আপনার ছবি আপলোড করুন এবং মোবাইল নাম্বার দিন!");
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // ================= DOWNLOAD & SHARE LOGIC (MOBILE OPTIMIZED) =================
         function downloadCard(canvasId, filename) {
+            if (!validateInputs(canvasId)) return; // Validation Check
+
             const target = document.getElementById(canvasId);
             const btn = event.currentTarget;
             const originalText = btn.innerHTML;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> তৈরি হচ্ছে...';
             btn.disabled = true;
 
-            htmlToImage.toPng(target, { pixelRatio: 4, style: { margin: 0 } }).then(function (dataUrl) {
+            // Reduced pixel ratio from 4 to 2 to prevent iOS Safari memory crashes
+            htmlToImage.toPng(target, { pixelRatio: 2, style: { margin: 0 } }).then(function (dataUrl) {
                 const link = document.createElement('a');
                 link.download = filename + '_' + new Date().getTime() + '.png';
                 link.href = dataUrl;
@@ -530,14 +597,15 @@
                 btn.disabled = false;
             }).catch(function (error) {
                 console.error("Error generating image", error);
-                alert("ছবি তৈরি করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+                alert("ছবি তৈরি করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
                 btn.innerHTML = originalText;
                 btn.disabled = false;
             });
         }
 
-        // ================= SOCIAL SHARE LOGIC (UPDATED & FIXED) =================
         async function shareCard(canvasId, filename) {
+            if (!validateInputs(canvasId)) return; // Validation Check
+
             const target = document.getElementById(canvasId);
             const btn = event.currentTarget;
             const originalText = btn.innerHTML;
@@ -545,12 +613,11 @@
             btn.disabled = true;
 
             try {
-                // Generate high quality image
-                const dataUrl = await htmlToImage.toPng(target, { pixelRatio: 4, style: { margin: 0 } });
+                // Reduced pixel ratio here as well
+                const dataUrl = await htmlToImage.toPng(target, { pixelRatio: 2, style: { margin: 0 } });
                 const blob = await (await fetch(dataUrl)).blob();
                 const file = new File([blob], filename + '.png', { type: 'image/png' });
 
-                // Check if device supports direct file sharing (Mostly Mobile Browsers via HTTPS)
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
                         await navigator.share({
@@ -559,36 +626,26 @@
                             files: [file]
                         });
                     } catch (err) {
-                        // User cancelled the share dialog, do nothing.
-                        if (err.name !== 'AbortError') {
-                            throw new Error('Share Failed');
-                        }
+                        if (err.name !== 'AbortError') { throw new Error('Share Failed'); }
                     }
                 } else {
-                    // Throw error to trigger the fallback for Desktop/Unsupported browsers
                     throw new Error('Direct file sharing not supported');
                 }
             } catch (error) {
                 console.log('Share fallback triggered:', error.message);
+                alert('আপনার ডিভাইসে সরাসরি ছবি শেয়ার সাপোর্ট করছে না। কার্ডটি ডাউনলোড করা হচ্ছে... দয়া করে ফেসবুকে পোস্ট করার সময় গ্যালারি থেকে ছবিটি সিলেক্ট করুন!');
                 
-                // Fallback Logic: Download image automatically and open Facebook share
-                alert('আপনার ডিভাইসে সরাসরি ছবি শেয়ার সাপোর্ট করছে না। কার্ডটি ডাউনলোড করা হচ্ছে... দয়া করে ফেসবুকে পোস্ট করার সময় গ্যালারি থেকে ছবিটি সিলেক্ট করুন!');
-                
-                // Trigger Download
                 const link = document.createElement('a');
                 link.download = filename + '_' + new Date().getTime() + '.png';
                 
-                htmlToImage.toPng(target, { pixelRatio: 4, style: { margin: 0 } }).then(function (url) {
+                htmlToImage.toPng(target, { pixelRatio: 2, style: { margin: 0 } }).then(function (url) {
                     link.href = url;
                     link.click();
-                    
-                    // Open Facebook Share link with the website URL
                     const websiteUrl = encodeURIComponent('https://ph-eid-utshob.web.app');
                     window.open(`https://www.facebook.com/sharer/sharer.php?u=${websiteUrl}`, '_blank', 'width=600,height=400');
                 });
                 
             } finally {
-                // Restore button state
                 btn.innerHTML = originalText;
                 btn.disabled = false;
             }
@@ -632,14 +689,14 @@
         }
 
         const funnySalamiMessages = [
-            "বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨",
+            "বিকাশ সার্ভার ডাউন হওয়ার আগেই সালামি পাঠিয়ে দিন! 🏃‍♂️💨",
             "গরুর মাংস আমি কম খাবো, আপনি সালামি একটু বেশি দিন! 🥺",
-            "সালামি দিলে আপনার ব্যাংক ব্যালেন্স কমবে না, বরং সওয়াব বাড়বে! 💸",
-            "বড় হয়ে গেছি বলে সালামি দেওয়া বন্ধ করলে কিন্তু আন্দোলন হবে! ✊",
-            "QR কোড দেওয়া আছে, স্ক্যান করতে কোনো ফি কাটে না! 😂",
-            "দোয়া করি আপনার অনেক টাকা হোক, আর সেখান থেকে আমাকে সালামি দিন! 🤲",
+            "সালামি দিলে আপনার ব্যাংক ব্যালেন্স কমবে না, বরং সওয়াব বাড়বে! 💸",
+            "বড় হয়ে গেছি বলে সালামি দেওয়া বন্ধ করলে কিন্তু আন্দোলন হবে! ✊",
+            "QR কোড দেওয়া আছে, স্ক্যান করতে কোনো ফি কাটে না! 😂",
+            "দোয়া করি আপনার অনেক টাকা হোক, আর সেখান থেকে আমাকে সালামি দিন! 🤲",
             "সালামি না দিলে কিন্তু মুরগির রান আমি একাই খাবো! 🍗",
-            "টাকা কোনো বিষয় না, ভালোবাসাটাই আসল! (তবে টাকা দিলে ভালোবাসা বাড়ে) 😆",
+            "টাকা কোনো বিষয় না, ভালোবাসাটাই আসল! (তবে টাকা দিলে ভালোবাসা বাড়ে) 😆",
             "সালামি হলো ঈদের বোনাস, এই বোনাস থেকে আমাকে বঞ্চিত করবেন না! 🎁"
         ];
 
@@ -667,10 +724,8 @@
             let qrText = "";
             let baseUrl = window.location.href.split('?')[0].split('#')[0];
             
-            // Fix: If running locally or in preview (iframe), scanning the QR via phone won't work.
-            // We provide a dummy hosted link so the phone scanner actually opens a valid website and prank logic triggers.
             if (baseUrl.includes('about:srcdoc') || baseUrl.includes('blob:') || window.location.protocol === 'file:') {
-                baseUrl = 'https://ph-eid-utshob.web.app/'; // Dummy safe URL to make scanning work
+                baseUrl = 'https://ph-eid-utshob.web.app/'; 
             }
             
             if (customMsg) {
@@ -693,12 +748,13 @@
             
             const canvas = document.getElementById('excuse-canvas');
             const bgClasses = ['card-bg-1', 'card-bg-2', 'card-bg-3', 'card-bg-4', 'gradient-bg'];
-            canvas.className = `p-8 rounded-3xl shadow-2xl text-center relative mb-6 min-h-[250px] flex flex-col justify-center items-center transition-all duration-500 ${bgClasses[Math.floor(Math.random() * bgClasses.length)]}`;
+            // Retain sizing classes when changing background
+            canvas.className = `p-6 sm:p-8 rounded-3xl shadow-2xl text-center relative mb-6 min-h-[220px] sm:min-h-[250px] flex flex-col justify-center items-center w-full max-w-[360px] mx-auto overflow-hidden transition-all duration-500 ${bgClasses[Math.floor(Math.random() * bgClasses.length)]}`;
         }
 
         let memories = [
-            { id: 1, name: "আবির হাসান", text: "সকালে ঘুম থেকে উঠে দেখি ছোট ভাই আগে থেকেই রেডি হয়ে বসে আছে সালামি নেওয়ার জন্য। আমার তো পকেট ফাঁকা! বাথরুমে লুকিয়ে ছিলাম আধা ঘণ্টা! 🥲", time: "২ ঘণ্টা আগে", reactions: { haha: 12, love: 3, sad: 0 } },
-            { id: 2, name: "সাদিয়া ইসলাম", text: "আম্মুর বানানো সেমাই আজকে এত মজা হয়েছে যে একাই ৩ বাটি খেয়ে ফেলেছি। এখন আর নতুন জামা ফিট হচ্ছে ওয়েবসাইটে না! 😭", time: "৫ ঘণ্টা আগে", reactions: { haha: 45, love: 8, sad: 2 } }
+            { id: 1, name: "আবির হাসান", text: "সকালে ঘুম থেকে উঠে দেখি ছোট ভাই আগে থেকেই রেডি হয়ে বসে আছে সালামি নেওয়ার জন্য। আমার তো পকেট ফাঁকা! বাথরুমে লুকিয়ে ছিলাম আধা ঘণ্টা! 🥲", time: "২ ঘণ্টা আগে", reactions: { haha: 12, love: 3, sad: 0 } },
+            { id: 2, name: "সাদিয়া ইসলাম", text: "আম্মুর বানানো সেমাই আজকে এত মজা হয়েছে যে একাই ৩ বাটি খেয়ে ফেলেছি। এখন আর নতুন জামা ফিট হচ্ছে ওয়েবসাইটে না! 😭", time: "৫ ঘণ্টা আগে", reactions: { haha: 45, love: 8, sad: 2 } }
         ];
 
         function renderMemories() {
@@ -706,25 +762,25 @@
             feed.innerHTML = '';
             
             if(memories.length === 0) {
-                feed.innerHTML = '<p class="text-center text-gray-500 py-8">এখনো কোনো মেমোরি নেই। আপনিই প্রথম পোস্ট করুন!</p>';
+                feed.innerHTML = '<p class="text-center text-gray-500 py-8 text-sm sm:text-base">এখনো কোনো মেমোরি নেই। আপনিই প্রথম পোস্ট করুন!</p>';
                 return;
             }
 
             memories.forEach(mem => {
                 feed.innerHTML += `
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
                     <div class="flex items-center mb-3">
                         <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-lg mr-3">${mem.name.charAt(0)}</div>
                         <div>
-                            <h4 class="font-bold text-gray-800">${mem.name}</h4>
-                            <p class="text-xs text-gray-500">${mem.time}</p>
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base">${mem.name}</h4>
+                            <p class="text-[10px] sm:text-xs text-gray-500">${mem.time}</p>
                         </div>
                     </div>
-                    <p class="text-gray-700 mb-4 leading-relaxed">${mem.text}</p>
-                    <div class="flex items-center space-x-4 border-t pt-3">
-                        <button onclick="react(${mem.id}, 'haha')" class="flex items-center text-gray-500 hover:text-yellow-500 transition bg-gray-50 px-3 py-1 rounded-full text-sm"><span class="text-lg mr-1">😂</span> <span id="haha-${mem.id}">${mem.reactions.haha}</span></button>
-                        <button onclick="react(${mem.id}, 'love')" class="flex items-center text-gray-500 hover:text-red-500 transition bg-gray-50 px-3 py-1 rounded-full text-sm"><span class="text-lg mr-1">❤️</span> <span id="love-${mem.id}">${mem.reactions.love}</span></button>
-                        <button onclick="react(${mem.id}, 'sad')" class="flex items-center text-gray-500 hover:text-blue-500 transition bg-gray-50 px-3 py-1 rounded-full text-sm"><span class="text-lg mr-1">😢</span> <span id="sad-${mem.id}">${mem.reactions.sad}</span></button>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 leading-relaxed">${mem.text}</p>
+                    <div class="flex items-center space-x-3 sm:space-x-4 border-t pt-3">
+                        <button onclick="react(${mem.id}, 'haha')" class="flex items-center text-gray-500 hover:text-yellow-500 transition bg-gray-50 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"><span class="text-base sm:text-lg mr-1">😂</span> <span id="haha-${mem.id}">${mem.reactions.haha}</span></button>
+                        <button onclick="react(${mem.id}, 'love')" class="flex items-center text-gray-500 hover:text-red-500 transition bg-gray-50 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"><span class="text-base sm:text-lg mr-1">❤️</span> <span id="love-${mem.id}">${mem.reactions.love}</span></button>
+                        <button onclick="react(${mem.id}, 'sad')" class="flex items-center text-gray-500 hover:text-blue-500 transition bg-gray-50 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm"><span class="text-base sm:text-lg mr-1">😢</span> <span id="sad-${mem.id}">${mem.reactions.sad}</span></button>
                     </div>
                 </div>
                 `;
@@ -734,7 +790,7 @@
         function postMemory() {
             const nameEl = document.getElementById('memoryName');
             const textEl = document.getElementById('memoryText');
-            if(!nameEl.value.trim() || !textEl.value.trim()) { alert("দয়া করে নাম এবং ঘটনা দুটোই লিখুন!"); return; }
+            if(!nameEl.value.trim() || !textEl.value.trim()) { alert("দয়া করে নাম এবং ঘটনা দুটোই লিখুন!"); return; }
             memories.unshift({ id: Date.now(), name: nameEl.value, text: textEl.value, time: "এইমাত্র", reactions: { haha: 0, love: 0, sad: 0 } });
             nameEl.value = ''; textEl.value = '';
             renderMemories();
